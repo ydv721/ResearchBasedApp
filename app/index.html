@@ -17,15 +17,170 @@
     .restore-intro{background:#f7f9ff;border:1px solid #e6ebfb;border-radius:11px;padding:12px;margin:-3px 0 15px;color:#677593;font-size:10px}.restore-intro b{color:#3f5799}.hash-note{padding:9px 10px;border:1px solid #dcebe3;border-radius:8px;background:#fff;margin:8px 0 12px!important}.hash-note b{display:block;color:#526a5f;font-size:9px;margin-bottom:4px}.hash-note code{display:block;overflow-wrap:anywhere;color:#334b40;font:10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace}.result.hash-mismatch{border-color:#f1d1d1;background:#fff7f7}.result.hash-mismatch .hash-note{border-color:#f1d1d1}.download[hidden]{display:none}.footer{font-size:9px;color:#9aa4b5;text-align:center;margin-top:22px}.footer a{color:#7a88a4;text-decoration:none}
     @media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr)}.aside{display:grid;grid-template-columns:1fr 1fr}.limit{grid-column:1/-1}.intro{align-items:flex-start;flex-direction:column}.paper{max-width:none;width:100%}}
     @media(max-width:640px){main{padding:0 15px 35px}.topbar{padding:15px 0}.intro{padding:25px 0 18px;gap:13px}.intro h1{font-size:26px}.intro p{font-size:12px}.work{padding:17px}.aside{display:flex}.two{grid-template-columns:1fr}.drop{min-height:133px}.status-pill{font-size:10px;padding:5px 9px}}
+  
+    /* MoveKit navigation shell */
+    .app-frame{display:flex;min-height:100vh;width:100%}
+    .sidebar{width:252px;flex:0 0 252px;position:sticky;top:0;height:100vh;min-height:100vh;display:flex;flex-direction:column;padding:22px 14px 15px;background:#fff;border-right:1px solid var(--line);z-index:30;transition:width .2s ease,flex-basis .2s ease,transform .22s ease;overflow-y:auto}
+    .sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:0 5px 24px;gap:8px}
+    .sidebar-brand{display:flex;align-items:center;gap:10px;min-width:0}
+    .sidebar-brand-copy{display:flex;flex-direction:column;min-width:0}
+    .sidebar-brand-name{font-size:17px;font-weight:850;letter-spacing:-.045em;color:var(--ink);line-height:1.2}
+    .sidebar-brand-copy small{font-size:9px;letter-spacing:.1em;color:#9aa4b5;font-weight:750;margin-top:3px}
+    .sidebar-toggle{width:31px;height:31px;flex:none;border:1px solid transparent;border-radius:8px;background:transparent;color:#8994a8;display:grid;place-items:center;transition:.15s}
+    .sidebar-toggle:hover{background:#f5f3fb;color:#5e49c6}
+    .sidebar-nav{display:flex;flex-direction:column;gap:25px}
+    .nav-group{display:flex;flex-direction:column;gap:4px}
+    .sidebar-group-title{padding:0 11px 7px;color:#9aa4b5;font-size:10px;font-weight:800;letter-spacing:.06em}
+    .nav-item{width:100%;min-height:42px;display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#6f7b91;text-align:left;font-size:12px;font-weight:650;letter-spacing:-.02em;transition:background .15s,color .15s;white-space:nowrap}
+    .nav-item:hover{background:#f7f6fb;color:#5542b8}
+    .nav-item.active{background:#efecff;color:#6048d0;font-weight:800}
+    .nav-icon{flex:none}
+    .nav-label{overflow:hidden;text-overflow:ellipsis}
+    .sidebar-bottom{margin-top:auto;padding-top:22px}
+    .sidebar-security{display:flex;align-items:center;gap:10px;padding:11px 10px;border:1px solid #e5f1eb;background:#f7fbf8;border-radius:11px;color:#39765d}
+    .sidebar-security-icon{width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:9px;background:#e7f5ed}
+    .sidebar-security-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+    .sidebar-security-copy b{font-size:10px;font-weight:800}
+    .sidebar-security-copy small{font-size:9px;color:#82978c}
+    .sidebar-footnote{padding:12px 4px 0;color:#a1aabb;font-size:9px;text-align:center}
+    .sidebar.collapsed{width:76px;flex-basis:76px;padding:20px 9px 14px}
+    .sidebar.collapsed .sidebar-top{flex-direction:column;justify-content:flex-start;gap:13px;padding:0 0 24px}
+    .sidebar.collapsed .sidebar-brand{justify-content:center}
+    .sidebar.collapsed .sidebar-brand-copy,.sidebar.collapsed .sidebar-group-title,.sidebar.collapsed .nav-label,.sidebar.collapsed .sidebar-security-copy,.sidebar.collapsed .sidebar-footnote{display:none}
+    .sidebar.collapsed .sidebar-toggle{margin:0 auto}
+    .sidebar.collapsed .nav-item{justify-content:center;padding:11px 0}
+    .sidebar.collapsed .sidebar-security{justify-content:center;padding:9px 0}
+    .main-shell{flex:1;min-width:0}
+    .main-shell main{max-width:1220px;width:100%;margin:0 auto;padding:25px clamp(18px,3.8vw,50px) 55px}
+    .topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
+    .mobile-menu{display:none;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:#fff;color:#64718a}
+    .crumb{display:flex;align-items:center;gap:7px;min-width:0}
+    .crumb span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .intro{display:block;padding:35px 0 24px}
+    .intro p{max-width:760px}
+    .layout{display:block}
+    .work{width:100%}
+    .info-view{max-width:980px;padding:25px;margin-top:0}
+    .info-heading{margin-bottom:22px}
+    .info-heading h2{margin:7px 0 6px;font-size:22px;letter-spacing:-.045em}
+    .info-heading p{margin:0;color:var(--muted);font-size:12px}
+    .guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+    .guide-card{padding:17px;border:1px solid var(--line);border-radius:13px;background:#fff}
+    .guide-number{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:9px;background:#efecff;color:#6a52d7;font-size:11px;font-weight:850}
+    .guide-card h3{font-size:13px;margin:13px 0 9px}
+    .guide-card ol{margin:0;padding-left:17px;color:#747f93;font-size:11px;line-height:1.75}
+    .guide-card li+li{margin-top:5px}
+    .info-callout{display:flex;align-items:flex-start;gap:10px;padding:13px 14px;margin-top:17px;border:1px solid #e7e3f7;border-radius:11px;background:#f8f7ff;color:#62578b;font-size:11px;line-height:1.65}
+    .info-callout svg{flex:none;margin-top:1px;color:#7965d8}
+    .info-callout.warning{background:#fffaf0;border-color:#f3e7c9;color:#826d49}
+    .info-callout.warning svg{color:#b18a42}
+    .research-paper{padding:19px 20px;border:1px solid var(--line);border-radius:13px;background:#fbfbfe}
+    .info-kicker{font-size:10px;color:#7c69d6;font-weight:850;letter-spacing:.06em}
+    .research-paper h3{font-size:15px;line-height:1.65;letter-spacing:-.025em;margin:9px 0}
+    .research-paper p{font-size:11px;line-height:1.8;color:#758096;margin:0}
+    .security-list{display:flex;flex-direction:column}
+    .security-row{display:flex;align-items:flex-start;gap:13px;padding:16px 2px;border-bottom:1px solid #edf0f5}
+    .security-row:first-child{padding-top:0}
+    .security-row:last-child{border-bottom:0}
+    .security-row-icon{width:34px;height:34px;display:grid;place-items:center;flex:none;border-radius:10px;background:#f1efff;color:#7058d4}
+    .security-row b{font-size:12px}
+    .security-row p{margin:4px 0 0;color:#7a8598;font-size:11px;line-height:1.7}
+    .sidebar-backdrop{display:none}
+    @media(max-width:900px){.guide-grid{grid-template-columns:1fr}.main-shell main{padding-left:24px;padding-right:24px}}
+    @media(max-width:760px){
+      .sidebar{position:fixed;inset:0 auto 0 0;width:260px;max-width:86vw;height:100dvh;min-height:100dvh;transform:translateX(-105%);box-shadow:none;z-index:50;padding:20px 14px 15px}
+      .sidebar.open{transform:translateX(0);box-shadow:18px 0 48px rgba(24,22,45,.18)}
+      .sidebar.collapsed{width:260px;flex-basis:260px;padding:20px 14px 15px}
+      .sidebar.collapsed .sidebar-top{flex-direction:row;justify-content:space-between;gap:8px;padding:0 5px 24px}
+      .sidebar.collapsed .sidebar-brand{justify-content:flex-start}
+      .sidebar.collapsed .sidebar-brand-copy,.sidebar.collapsed .sidebar-group-title,.sidebar.collapsed .nav-label,.sidebar.collapsed .sidebar-security-copy,.sidebar.collapsed .sidebar-footnote{display:flex}
+      .sidebar.collapsed .sidebar-group-title{height:auto}
+      .sidebar.collapsed .nav-item{justify-content:flex-start;padding:10px 12px}
+      .sidebar.collapsed .sidebar-security{justify-content:flex-start;padding:11px 10px}
+      .sidebar.collapsed .sidebar-toggle{margin:0}
+      .sidebar-toggle{display:none}
+      .sidebar-backdrop.show{display:block;position:fixed;inset:0;z-index:45;border:0;border-radius:0;background:rgba(23,21,38,.32);backdrop-filter:blur(2px)}
+      .mobile-menu{display:inline-flex;flex:none}
+      .main-shell main{padding:0 17px 35px}
+      .topbar{padding:13px 0}
+      .intro{padding:25px 0 19px}
+      .intro h1{font-size:26px}
+      .info-view{padding:19px}
+      .status-pill{font-size:9px;padding:5px 8px}
+    }
+
   </style>
 </head>
 <body>
 <div class="shell">
-  <main>
-    <div class="topbar"><div class="topbrand"><span class="brandmark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7.5h8.5a3.5 3.5 0 0 1 0 7H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m11 4-4 3.5L11 11M17 16.5H8.5a3.5 3.5 0 0 1 0-7H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m13 20 4-3.5L13 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><span class="brandname">MoveKit<small>Private transfer</small></span></div><div class="status-pill"><span class="dot"></span>이 기기에서 안전하게 처리</div></div>
-    <section class="intro"><div><div class="eyebrow">논문 반영 앱 · 암호화 전송과 무결성 확인</div><h1>백업을 보내고, 전송 결과를 확인합니다</h1><p>모바일 백업을 다른 기기로 옮기는 사용자가 ZIP을 암호화해 임시 클라우드로 전달하고, 논문에서 사용한 SHA-256 비교 방법으로 전송 전후 파일의 동일성을 확인하도록 돕습니다.</p></div><div class="paper"><span>반영한 논문</span><strong>「모바일 애플리케이션 보안 분석 보고서 — Unity 기반 Android 게임의 로컬 데이터 보호 및 기기 간 이식 가능성 분석」<br>적용 결과: 백업 파일 SHA-256 비교 및 기기 간 데이터 이식 분석</strong></div></section>
+  <div class="app-frame">
+    <aside class="sidebar" id="sidebar" aria-label="MoveKit 메뉴">
+      <div class="sidebar-top">
+        <div class="sidebar-brand">
+          <span class="brandmark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 7.5h8.5a3.5 3.5 0 0 1 0 7H9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m11 4-4 3.5L11 11M17 16.5H8.5a3.5 3.5 0 0 1 0-7H15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="m13 20 4-3.5L13 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
+          <span class="sidebar-brand-copy"><span class="sidebar-brand-name">MoveKit</span><small>PRIVATE TRANSFER</small></span>
+        </div>
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-label="사이드바 접기" aria-expanded="true" title="사이드바 접기">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M9 4v16M14 9l-2.5 3 2.5 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav" aria-label="페이지 탐색">
+        <div class="nav-group">
+          <div class="sidebar-group-title">작업</div>
+          <button class="nav-item active" type="button" data-page="send" aria-current="page" title="백업 보내기">
+            <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="nav-label">백업 보내기</span>
+          </button>
+          <button class="nav-item" type="button" data-page="receive" title="백업 받기">
+            <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="nav-label">백업 받기</span>
+          </button>
+        </div>
+        <div class="nav-group">
+          <div class="sidebar-group-title">안내</div>
+          <button class="nav-item" type="button" data-page="guide" title="이용 방법">
+            <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v17H7a2.5 2.5 0 0 0-2.5 2V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.5 5.5V20M8.5 7h7M8.5 11h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span class="nav-label">이용 방법</span>
+          </button>
+          <button class="nav-item" type="button" data-page="research" title="논문 적용">
+            <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5V8h4M8 12h8M8 16h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <span class="nav-label">논문 적용</span>
+          </button>
+          <button class="nav-item" type="button" data-page="security" title="보안 및 데이터 처리">
+            <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 7 3v5c0 4.6-3 8-7 10-4-2-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="nav-label">보안 및 데이터 처리</span>
+          </button>
+        </div>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-security">
+          <span class="sidebar-security-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+          <span class="sidebar-security-copy"><b>안전한 파일 전송</b><small>암호화 후 임시 저장</small></span>
+        </div>
+        <div class="sidebar-footnote">MoveKit · Private Transfer</div>
+      </div>
+    </aside>
+    <button class="sidebar-backdrop" id="sidebar-backdrop" type="button" aria-label="메뉴 닫기"></button>
+    <div class="main-shell">
+      <main>
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="mobile-menu" id="mobile-menu" type="button" aria-label="메뉴 열기" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+        <div class="crumb"><b>MoveKit</b><span aria-hidden="true"> / </span><span id="current-section">백업 보내기</span></div>
+      </div>
+      <div class="status-pill"><span class="dot"></span>이 기기에서 안전하게 처리</div>
+    </div>
+    <section class="intro">
+      <div>
+        <div class="eyebrow">PRIVATE TRANSFER · SHA-256 VERIFIED</div>
+        <h1>백업을 보내고, 전송 결과를 확인합니다</h1>
+        <p>모바일 백업을 다른 기기로 옮길 때 ZIP을 암호화해 임시 클라우드로 전달하고, 전송 전후 파일의 동일성을 확인할 수 있어.</p>
+      </div>
+    </section>
     <div class="layout">
-      <section class="panel work" aria-label="파일 이동 도구">
+      <section class="panel work" id="work-panel" aria-label="파일 이동 도구">
         <div class="switch" role="tablist" aria-label="작업 선택"><button class="active" id="tab-send" role="tab" aria-selected="true">백업 보내기</button><button id="tab-receive" role="tab" aria-selected="false">백업 받기</button></div>
         <div id="send-view">
           <div class="stephead"><div class="stepnum">1</div><div><h2>백업 ZIP 선택</h2><p>이동할 파일이나 폴더를 ZIP으로 압축한 뒤 선택합니다.</p></div></div>
@@ -53,14 +208,43 @@
           <div class="result" id="receive-result"><h3>백업을 복호화하고 확인했습니다</h3><p id="hash-result-text">전송 전후 ZIP의 SHA-256 값을 비교합니다.</p><p class="hash-note"><b>수신 파일 SHA-256</b><code id="receive-hash"></code></p><a class="download" id="zip-download" download><span>↓</span> 복호화된 ZIP 저장</a><button class="clearbtn" id="receive-reset" type="button">다른 전송 받기</button></div>
         </div>
       </section>
-      <aside class="aside">
-        <section class="panel asidecard"><h2 class="aside-title"><span class="round">↗</span>간단한 3단계</h2><div class="flow"><div class="flowrow"><div class="flowico">1</div><div class="flowtxt"><b>백업 ZIP 선택</b><span>옮길 파일을 ZIP으로 준비합니다</span></div></div><div class="flowrow"><div class="flowico">2</div><div class="flowtxt"><b>암호화·코드 발급</b><span>전송 전 SHA-256을 기록합니다</span></div></div><div class="flowrow"><div class="flowico">3</div><div class="flowtxt"><b>다른 기기에서 복호화</b><span>수신 ZIP 해시가 같은지 확인합니다</span></div></div></div></section>
-        <section class="tip"><strong><span aria-hidden="true">ⓘ</span> Android 앱 전용 폴더 이동 안내</strong><p>Android 11 이상에서는 웹페이지가 앱 전용 폴더에 직접 쓸 수 없습니다. 복원에는 해당 기기와 앱이 허용하는 시스템 절차가 필요합니다. MoveKit은 권한 제한을 우회하지 않습니다.</p></section>
-        <div class="limit">서버에는 암호화된 파일만 임시 저장됩니다. 코드 만료 뒤에는 파일 접근이 차단되며, 저장소 물리 삭제는 후속 만료 정리 작업에서 반영됩니다.<br>Android 앱 전용 폴더에 직접 저장하거나 권한 제한을 우회하지 않습니다.</div>
-      </aside>
     </div>
+    <section class="panel info-view" id="guide-view" hidden>
+      <div class="info-heading">
+        <div class="eyebrow">GETTING STARTED</div>
+        <h2>MoveKit 이용 방법</h2>
+        <p>보내는 기기에서 암호화하고, 받는 기기에서 복호화한 뒤 파일의 동일성을 확인해.</p>
+      </div>
+      <div class="guide-grid">
+        <article class="guide-card"><span class="guide-number">01</span><h3>백업 보내기</h3><ol><li>이동할 파일을 ZIP으로 준비해.</li><li>백업 보내기에서 ZIP 파일을 선택해.</li><li>8자 이상의 암호를 설정하고 전송 코드를 발급해.</li></ol></article>
+        <article class="guide-card"><span class="guide-number">02</span><h3>받는 기기에서 열기</h3><ol><li>받는 기기에서 MoveKit을 열어.</li><li>백업 받기에서 전송 코드와 암호를 입력해.</li><li>복호화가 끝날 때까지 기다려.</li></ol></article>
+        <article class="guide-card"><span class="guide-number">03</span><h3>무결성 확인 및 저장</h3><ol><li>전송 전후 SHA-256 값이 일치하는지 확인해.</li><li>일치할 때 활성화되는 ZIP 저장 버튼을 눌러.</li><li>복원은 기기와 앱이 허용하는 절차에 따라 진행해.</li></ol></article>
+      </div>
+      <div class="info-callout"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>전송 코드는 파일을 찾는 번호이고, 복호화 암호를 대신하지 않아. 두 정보를 모두 받는 기기에 전달해야 해.</span></div>
+    </section>
+    <section class="panel info-view" id="research-view" hidden>
+      <div class="info-heading"><div class="eyebrow">RESEARCH BACKGROUND</div><h2>논문 적용</h2><p>연구에서 사용한 파일 비교 절차를 MoveKit의 기기 간 백업 전송 과정에 적용했어.</p></div>
+      <div class="research-paper">
+        <span class="info-kicker">반영한 논문</span>
+        <h3>「모바일 애플리케이션 보안 분석 보고서 — Unity 기반 Android 게임의 로컬 데이터 보호 및 기기 간 이식 가능성 분석」</h3>
+        <p>연구에서 S22+와 Tab S6 Lite의 자료를 비교하고 SHA-256을 사용한 분석 절차를, 사용자가 선택한 ZIP 파일의 전송 전후 바이트 동일성을 확인하는 기능에 적용했어.</p>
+      </div>
+      <div class="info-callout"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 7 3v5c0 4.6-3 8-7 10-4-2-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SHA-256 비교는 전송 전후 파일의 동일성을 확인하는 방법이야. 파일의 악성 여부나 데이터 자체의 안전성을 판정하지는 않아.</span></div>
+    </section>
+    <section class="panel info-view" id="security-view" hidden>
+      <div class="info-heading"><div class="eyebrow">SECURITY & DATA</div><h2>보안 및 데이터 처리</h2><p>MoveKit에서 파일과 암호가 처리되는 방식, 전송 과정의 제한 사항을 안내해.</p></div>
+      <div class="security-list">
+        <article class="security-row"><span class="security-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><b>브라우저에서 암호화</b><p>ZIP은 브라우저에서 AES-GCM으로 암호화돼. 암호는 서버로 전송되지 않고, 서버에는 암호문만 임시 저장돼.</p></div></article>
+        <article class="security-row"><span class="security-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><b>전송 코드 및 보관 시간</b><p>전송 코드는 파일을 찾기 위한 식별자야. 발급 후 30분이 지나면 접근이 차단돼. 저장소의 물리 삭제는 후속 만료 정리 작업에서 반영돼.</p></div></article>
+        <article class="security-row"><span class="security-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 7h16M7 4h10M6 7l1 13h10l1-13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><b>파일 크기 제한</b><p>ZIP 파일은 최대 20 MiB까지 전송할 수 있어. 제한을 넘는 파일은 나눠서 준비해.</p></div></article>
+        <article class="security-row"><span class="security-row-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M9 7h6M9 11h6M9 15h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span><div><b>Android 앱 전용 폴더</b><p>Android 11 이상에서는 웹페이지가 앱 전용 폴더에 직접 쓸 수 없어. 복원에는 해당 기기와 앱이 허용하는 시스템 절차가 필요하며, MoveKit은 권한 제한을 우회하지 않아.</p></div></article>
+      </div>
+      <div class="info-callout warning"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3 22 20H2L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M12 9v5m0 3h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>실제 개인정보, 인증정보, 비밀키가 포함된 파일은 업로드하지 않는 것을 권장해.</span></div>
+    </section>
     <div class="footer">브라우저에서 SHA-256 계산 및 AES-GCM 암호화 · 서버에는 암호문만 임시 보관 · 전송 코드는 30분 후 만료</div>
-  </main>
+      </main>
+    </div>
+  </div>
 </div>
 <script>
 (()=>{
@@ -80,8 +264,50 @@
     zipFile=f;$('send-drop').classList.add('hasfile');$('send-filename').textContent=f.name;$('send-fileinfo').textContent=`${sizeText(f.size)} · 선택 완료`;setSendButton();
   });
   const drop=$('send-drop');drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('zip-input').click();}});drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag');});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');const dt=e.dataTransfer;if(!dt?.files?.length)return;const transfer=new DataTransfer();transfer.items.add(dt.files[0]);$('zip-input').files=transfer.files;$('zip-input').dispatchEvent(new Event('change',{bubbles:true}));});
-  function setMode(mode){const sending=mode==='send';$('send-view').hidden=!sending;$('receive-view').hidden=sending;$('tab-send').classList.toggle('active',sending);$('tab-receive').classList.toggle('active',!sending);$('tab-send').setAttribute('aria-selected',String(sending));$('tab-receive').setAttribute('aria-selected',String(!sending));}
+  const pageTitles={send:'백업 보내기',receive:'백업 받기',guide:'이용 방법',research:'논문 적용',security:'보안 및 데이터 처리'};
+  function setActiveNav(page){
+    document.querySelectorAll('.nav-item[data-page]').forEach(item=>{
+      const active=item.dataset.page===page;
+      item.classList.toggle('active',active);
+      if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');
+    });
+    $('current-section').textContent=pageTitles[page]||'백업 보내기';
+  }
+  function closeMobileSidebar(){
+    if(!window.matchMedia('(max-width: 760px)').matches)return;
+    $('sidebar').classList.remove('open');$('sidebar-backdrop').classList.remove('show');
+    $('mobile-menu').setAttribute('aria-expanded','false');document.body.classList.remove('sidebar-open');
+  }
+  function setMode(mode){
+    const sending=mode==='send';
+    $('work-panel').hidden=false;$('guide-view').hidden=true;$('research-view').hidden=true;$('security-view').hidden=true;
+    $('send-view').hidden=!sending;$('receive-view').hidden=sending;
+    $('tab-send').classList.toggle('active',sending);$('tab-receive').classList.toggle('active',!sending);
+    $('tab-send').setAttribute('aria-selected',String(sending));$('tab-receive').setAttribute('aria-selected',String(!sending));
+    setActiveNav(sending?'send':'receive');closeMobileSidebar();
+  }
+  function showInfoPage(page){
+    $('work-panel').hidden=true;
+    $('guide-view').hidden=page!=='guide';$('research-view').hidden=page!=='research';$('security-view').hidden=page!=='security';
+    setActiveNav(page);closeMobileSidebar();
+  }
+  document.querySelectorAll('.nav-item[data-page]').forEach(item=>item.addEventListener('click',()=>{
+    const page=item.dataset.page;
+    if(page==='send'||page==='receive')setMode(page);else showInfoPage(page);
+  }));
   $('tab-send').onclick=()=>setMode('send');$('tab-receive').onclick=()=>setMode('receive');
+  $('mobile-menu').onclick=()=>{
+    $('sidebar').classList.add('open');$('sidebar-backdrop').classList.add('show');
+    $('mobile-menu').setAttribute('aria-expanded','true');document.body.classList.add('sidebar-open');
+  };
+  $('sidebar-backdrop').onclick=closeMobileSidebar;
+  $('sidebar-toggle').onclick=()=>{
+    const collapsed=$('sidebar').classList.toggle('collapsed');
+    $('sidebar-toggle').setAttribute('aria-expanded',String(!collapsed));
+    $('sidebar-toggle').setAttribute('aria-label',collapsed?'사이드바 펼치기':'사이드바 접기');
+    $('sidebar-toggle').setAttribute('title',collapsed?'사이드바 펼치기':'사이드바 접기');
+  };
+  window.addEventListener('keydown',event=>{if(event.key==='Escape')closeMobileSidebar();});
   document.querySelectorAll('[data-toggle]').forEach(b=>b.onclick=()=>{const i=$(b.dataset.toggle);i.type=i.type==='password'?'text':'password';b.setAttribute('aria-label',i.type==='password'?'암호 표시':'암호 숨기기');});
   $('send-password').addEventListener('input',setSendButton);$('send-confirm').addEventListener('input',setSendButton);
   $('generate-password').onclick=()=>{const bytes=crypto.getRandomValues(new Uint8Array(18));const pwd=btoa(String.fromCharCode(...bytes)).replace(/[+/=]/g,'').slice(0,22);$('send-password').value=pwd;$('send-confirm').value=pwd;$('send-password').type='text';$('send-confirm').type='text';setSendButton();show($('send-status'),'info','강한 암호를 만들었습니다. 받는 기기에서 입력할 수 있도록 안전하게 전달합니다.');};
