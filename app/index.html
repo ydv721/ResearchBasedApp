@@ -18,43 +18,46 @@
     @media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr)}.aside{display:grid;grid-template-columns:1fr 1fr}.limit{grid-column:1/-1}.intro{align-items:flex-start;flex-direction:column}.paper{max-width:none;width:100%}}
     @media(max-width:640px){main{padding:0 15px 35px}.topbar{padding:15px 0}.intro{padding:25px 0 18px;gap:13px}.intro h1{font-size:26px}.intro p{font-size:12px}.work{padding:17px}.aside{display:flex}.two{grid-template-columns:1fr}.drop{min-height:133px}.status-pill{font-size:10px;padding:5px 9px}}
   
-    /* MoveKit navigation shell */
+    /* ChatGPT-inspired MoveKit sidebar */
     .app-frame{display:flex;min-height:100vh;width:100%}
-    .sidebar{width:252px;flex:0 0 252px;position:sticky;top:0;height:100vh;min-height:100vh;display:flex;flex-direction:column;padding:22px 14px 15px;background:#fff;border-right:1px solid var(--line);z-index:30;transition:width .2s ease,flex-basis .2s ease,transform .22s ease;overflow-y:auto}
-    .sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:0 5px 24px;gap:8px}
+    .sidebar{width:264px;flex:0 0 264px;position:sticky;top:0;height:100vh;min-height:100vh;display:flex;flex-direction:column;padding:20px 12px 14px;background:#171717;color:#ececec;border-right:1px solid #2b2b2b;z-index:30;transition:width .2s ease,flex-basis .2s ease,transform .22s ease;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4b4b4b transparent}
+    .sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:0 5px 22px;gap:8px}
     .sidebar-brand{display:flex;align-items:center;gap:10px;min-width:0}
     .sidebar-brand-copy{display:flex;flex-direction:column;min-width:0}
-    .sidebar-brand-name{font-size:17px;font-weight:850;letter-spacing:-.045em;color:var(--ink);line-height:1.2}
-    .sidebar-brand-copy small{font-size:9px;letter-spacing:.1em;color:#9aa4b5;font-weight:750;margin-top:3px}
-    .sidebar-toggle{width:31px;height:31px;flex:none;border:1px solid transparent;border-radius:8px;background:transparent;color:#8994a8;display:grid;place-items:center;transition:.15s}
-    .sidebar-toggle:hover{background:#f5f3fb;color:#5e49c6}
-    .sidebar-nav{display:flex;flex-direction:column;gap:25px}
-    .nav-group{display:flex;flex-direction:column;gap:4px}
-    .sidebar-group-title{padding:0 11px 7px;color:#9aa4b5;font-size:10px;font-weight:800;letter-spacing:.06em}
-    .nav-item{width:100%;min-height:42px;display:flex;align-items:center;gap:12px;padding:10px 12px;border:0;border-radius:10px;background:transparent;color:#6f7b91;text-align:left;font-size:12px;font-weight:650;letter-spacing:-.02em;transition:background .15s,color .15s;white-space:nowrap}
-    .nav-item:hover{background:#f7f6fb;color:#5542b8}
-    .nav-item.active{background:#efecff;color:#6048d0;font-weight:800}
-    .nav-icon{flex:none}
+    .sidebar-brand-name{font-size:17px;font-weight:800;letter-spacing:-.045em;color:#f5f5f5;line-height:1.2}
+    .sidebar-brand-copy small{font-size:9px;letter-spacing:.1em;color:#929292;font-weight:700;margin-top:3px}
+    .sidebar-toggle{width:32px;height:32px;flex:none;border:1px solid transparent;border-radius:8px;background:transparent;color:#a5a5a5;display:grid;place-items:center;transition:background .15s,color .15s}
+    .sidebar-toggle:hover{background:#2b2b2b;color:#fff}
+    .sidebar-new{min-height:44px;margin:0 0 23px;border:1px solid #3b3b3b;background:#202020;color:#f1f1f1;font-size:13px;font-weight:650}
+    .sidebar-new:hover{background:#2b2b2b;color:#fff}
+    .sidebar-nav{display:flex;flex-direction:column;gap:24px}
+    .nav-group{display:flex;flex-direction:column;gap:3px}
+    .sidebar-group-title{padding:0 11px 7px;color:#929292;font-size:11px;font-weight:650;letter-spacing:.01em}
+    .nav-item{width:100%;min-height:40px;display:flex;align-items:center;gap:11px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#d4d4d4;text-align:left;font-size:13px;font-weight:500;letter-spacing:-.02em;transition:background .15s,color .15s;white-space:nowrap}
+    .nav-item:hover{background:#262626;color:#fff}
+    .nav-item.active{background:#303030;color:#fff;font-weight:650}
+    .nav-icon{flex:none;color:currentColor}
     .nav-label{overflow:hidden;text-overflow:ellipsis}
-    .sidebar-bottom{margin-top:auto;padding-top:22px}
-    .sidebar-security{display:flex;align-items:center;gap:10px;padding:11px 10px;border:1px solid #e5f1eb;background:#f7fbf8;border-radius:11px;color:#39765d}
-    .sidebar-security-icon{width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:9px;background:#e7f5ed}
+    .sidebar-bottom{margin-top:auto;padding-top:20px}
+    .sidebar-security{display:flex;align-items:center;gap:10px;padding:11px 10px;border:1px solid #383838;background:#222;border-radius:10px;color:#e0e0e0}
+    .sidebar-security-icon{width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:8px;background:#2c3d34;color:#a5d9bc}
     .sidebar-security-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
-    .sidebar-security-copy b{font-size:10px;font-weight:800}
-    .sidebar-security-copy small{font-size:9px;color:#82978c}
-    .sidebar-footnote{padding:12px 4px 0;color:#a1aabb;font-size:9px;text-align:center}
-    .sidebar.collapsed{width:76px;flex-basis:76px;padding:20px 9px 14px}
-    .sidebar.collapsed .sidebar-top{flex-direction:column;justify-content:flex-start;gap:13px;padding:0 0 24px}
+    .sidebar-security-copy b{font-size:10px;font-weight:700;color:#e4e4e4}
+    .sidebar-security-copy small{font-size:9px;color:#a0a0a0}
+    .sidebar-footnote{padding:12px 4px 0;color:#858585;font-size:9px;text-align:center}
+    .sidebar.collapsed{width:72px;flex-basis:72px;padding:18px 8px 13px}
+    .sidebar.collapsed .sidebar-top{flex-direction:column;justify-content:flex-start;gap:13px;padding:0 0 22px}
     .sidebar.collapsed .sidebar-brand{justify-content:center}
     .sidebar.collapsed .sidebar-brand-copy,.sidebar.collapsed .sidebar-group-title,.sidebar.collapsed .nav-label,.sidebar.collapsed .sidebar-security-copy,.sidebar.collapsed .sidebar-footnote{display:none}
     .sidebar.collapsed .sidebar-toggle{margin:0 auto}
-    .sidebar.collapsed .nav-item{justify-content:center;padding:11px 0}
+    .sidebar.collapsed .nav-item{justify-content:center;padding:10px 0}
+    .sidebar.collapsed .sidebar-new{margin-bottom:18px}
     .sidebar.collapsed .sidebar-security{justify-content:center;padding:9px 0}
     .main-shell{flex:1;min-width:0}
     .main-shell main{max-width:1220px;width:100%;margin:0 auto;padding:25px clamp(18px,3.8vw,50px) 55px}
     .topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
     .mobile-menu{display:none;width:36px;height:36px;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:#fff;color:#64718a}
-    .crumb{display:flex;align-items:center;gap:7px;min-width:0}
+    .crumb{display:flex;align-items:center;gap:7px;min-width:0;font-size:12px;color:#7b8496;font-weight:650}
     .crumb span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .intro{display:block;padding:35px 0 24px}
     .intro p{max-width:760px}
@@ -88,18 +91,18 @@
     .sidebar-backdrop{display:none}
     @media(max-width:900px){.guide-grid{grid-template-columns:1fr}.main-shell main{padding-left:24px;padding-right:24px}}
     @media(max-width:760px){
-      .sidebar{position:fixed;inset:0 auto 0 0;width:260px;max-width:86vw;height:100dvh;min-height:100dvh;transform:translateX(-105%);box-shadow:none;z-index:50;padding:20px 14px 15px}
-      .sidebar.open{transform:translateX(0);box-shadow:18px 0 48px rgba(24,22,45,.18)}
-      .sidebar.collapsed{width:260px;flex-basis:260px;padding:20px 14px 15px}
-      .sidebar.collapsed .sidebar-top{flex-direction:row;justify-content:space-between;gap:8px;padding:0 5px 24px}
+      .sidebar{position:fixed;inset:0 auto 0 0;width:270px;max-width:86vw;height:100dvh;min-height:100dvh;transform:translateX(-105%);box-shadow:none;z-index:50;padding:20px 12px 14px}
+      .sidebar.open{transform:translateX(0);box-shadow:18px 0 48px rgba(0,0,0,.28)}
+      .sidebar.collapsed{width:270px;flex-basis:270px;padding:20px 12px 14px}
+      .sidebar.collapsed .sidebar-top{flex-direction:row;justify-content:space-between;gap:8px;padding:0 5px 22px}
       .sidebar.collapsed .sidebar-brand{justify-content:flex-start}
       .sidebar.collapsed .sidebar-brand-copy,.sidebar.collapsed .sidebar-group-title,.sidebar.collapsed .nav-label,.sidebar.collapsed .sidebar-security-copy,.sidebar.collapsed .sidebar-footnote{display:flex}
       .sidebar.collapsed .sidebar-group-title{height:auto}
-      .sidebar.collapsed .nav-item{justify-content:flex-start;padding:10px 12px}
+      .sidebar.collapsed .nav-item{justify-content:flex-start;padding:9px 12px}
       .sidebar.collapsed .sidebar-security{justify-content:flex-start;padding:11px 10px}
       .sidebar.collapsed .sidebar-toggle{margin:0}
       .sidebar-toggle{display:none}
-      .sidebar-backdrop.show{display:block;position:fixed;inset:0;z-index:45;border:0;border-radius:0;background:rgba(23,21,38,.32);backdrop-filter:blur(2px)}
+      .sidebar-backdrop.show{display:block;position:fixed;inset:0;z-index:45;border:0;border-radius:0;background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
       body.sidebar-open{overflow:hidden}
       .mobile-menu{display:inline-flex;flex:none}
       .main-shell main{padding:0 17px 35px}
@@ -125,13 +128,13 @@
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="2.5" stroke="currentColor" stroke-width="1.7"/><path d="M9 4v16M14 9l-2.5 3 2.5 3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
       </div>
+      <button class="nav-item sidebar-new active" type="button" data-page="send" title="새 전송" aria-current="page">
+        <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 20h9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L8 18l-4 1 1-4 11.5-11.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span class="nav-label">새 전송</span>
+      </button>
       <nav class="sidebar-nav" aria-label="페이지 탐색">
         <div class="nav-group">
           <div class="sidebar-group-title">작업</div>
-          <button class="nav-item active" type="button" data-page="send" aria-current="page" title="백업 보내기">
-            <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <span class="nav-label">백업 보내기</span>
-          </button>
           <button class="nav-item" type="button" data-page="receive" title="백업 받기">
             <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0 4-4m-4 4-4-4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <span class="nav-label">백업 받기</span>
@@ -169,7 +172,7 @@
         <button class="mobile-menu" id="mobile-menu" type="button" aria-label="메뉴 열기" aria-expanded="false">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
         </button>
-        <div class="crumb"><b>MoveKit</b><span aria-hidden="true"> / </span><span id="current-section">백업 보내기</span></div>
+        <div class="crumb"><span id="current-section">새 전송</span></div>
       </div>
       <div class="status-pill"><span class="dot"></span>이 기기에서 안전하게 처리</div>
     </div>
@@ -182,7 +185,6 @@
     </section>
     <div class="layout">
       <section class="panel work" id="work-panel" aria-label="파일 이동 도구">
-        <div class="switch" role="tablist" aria-label="작업 선택"><button class="active" id="tab-send" role="tab" aria-selected="true">백업 보내기</button><button id="tab-receive" role="tab" aria-selected="false">백업 받기</button></div>
         <div id="send-view">
           <div class="stephead"><div class="stepnum">1</div><div><h2>백업 ZIP 선택</h2><p>이동할 파일이나 폴더를 ZIP으로 압축한 뒤 선택합니다.</p></div></div>
           <label class="drop" id="send-drop" for="zip-input" tabindex="0"><span class="dropicon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><strong>ZIP 파일을 끌어오거나 눌러서 선택</strong><span class="hint">파일은 먼저 이 기기에서 암호화됩니다 · ZIP 최대 20 MB</span><span class="filename" id="send-filename"></span><span class="fileinfo" id="send-fileinfo"></span></label>
@@ -265,14 +267,14 @@
     zipFile=f;$('send-drop').classList.add('hasfile');$('send-filename').textContent=f.name;$('send-fileinfo').textContent=`${sizeText(f.size)} · 선택 완료`;setSendButton();
   });
   const drop=$('send-drop');drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('zip-input').click();}});drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag');});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');const dt=e.dataTransfer;if(!dt?.files?.length)return;const transfer=new DataTransfer();transfer.items.add(dt.files[0]);$('zip-input').files=transfer.files;$('zip-input').dispatchEvent(new Event('change',{bubbles:true}));});
-  const pageTitles={send:'백업 보내기',receive:'백업 받기',guide:'이용 방법',research:'논문 적용',security:'보안 및 데이터 처리'};
+  const pageTitles={send:'새 전송',receive:'백업 받기',guide:'이용 방법',research:'논문 적용',security:'보안 및 데이터 처리'};
   function setActiveNav(page){
     document.querySelectorAll('.nav-item[data-page]').forEach(item=>{
       const active=item.dataset.page===page;
       item.classList.toggle('active',active);
       if(active)item.setAttribute('aria-current','page');else item.removeAttribute('aria-current');
     });
-    $('current-section').textContent=pageTitles[page]||'백업 보내기';
+    $('current-section').textContent=pageTitles[page]||'새 전송';
   }
   function closeMobileSidebar(){
     if(!window.matchMedia('(max-width: 760px)').matches)return;
@@ -283,8 +285,6 @@
     const sending=mode==='send';
     $('work-panel').hidden=false;$('guide-view').hidden=true;$('research-view').hidden=true;$('security-view').hidden=true;
     $('send-view').hidden=!sending;$('receive-view').hidden=sending;
-    $('tab-send').classList.toggle('active',sending);$('tab-receive').classList.toggle('active',!sending);
-    $('tab-send').setAttribute('aria-selected',String(sending));$('tab-receive').setAttribute('aria-selected',String(!sending));
     setActiveNav(sending?'send':'receive');closeMobileSidebar();
   }
   function showInfoPage(page){
@@ -294,9 +294,9 @@
   }
   document.querySelectorAll('.nav-item[data-page]').forEach(item=>item.addEventListener('click',()=>{
     const page=item.dataset.page;
+    if(item.classList.contains('sidebar-new'))$('send-reset').click();
     if(page==='send'||page==='receive')setMode(page);else showInfoPage(page);
   }));
-  $('tab-send').onclick=()=>setMode('send');$('tab-receive').onclick=()=>setMode('receive');
   $('mobile-menu').onclick=()=>{
     $('sidebar').classList.add('open');$('sidebar-backdrop').classList.add('show');
     $('mobile-menu').setAttribute('aria-expanded','true');document.body.classList.add('sidebar-open');
