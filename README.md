@@ -70,9 +70,9 @@ Blob Store를 연결하지 않으면 화면은 열리지만 파일 전송 API가
     npm install
     npm test
 
-## Cloudflare Worker 기존 구성
+## Cloudflare Worker 이전 구성
 
-worker/index.js, scripts/build.sh, wrangler.toml.example은 기존 Cloudflare Worker 배포 구성을 보존하기 위한 파일입니다. Vercel 배포에서는 Wrangler 설정을 사용하지 않습니다.
+worker/index.js, scripts/build.sh, wrangler.toml.example은 이전 Cloudflare Worker 구현을 참고용으로 보존한 파일입니다. 현재 app/index.html은 Vercel Functions와 Vercel Blob API를 사용하므로, 이 파일들을 그대로 Wrangler로 배포하면 전송 API가 호환되지 않습니다. 현재 배포 대상은 Vercel입니다.
 
 ## 프로젝트 파일
 
