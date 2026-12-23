@@ -77,10 +77,6 @@
     .info-callout svg{flex:none;margin-top:1px;color:#7965d8}
     .info-callout.warning{background:#fffaf0;border-color:#f3e7c9;color:#826d49}
     .info-callout.warning svg{color:#b18a42}
-    .research-paper{padding:19px 20px;border:1px solid var(--line);border-radius:13px;background:#fbfbfe}
-    .info-kicker{font-size:10px;color:#7c69d6;font-weight:850;letter-spacing:.06em}
-    .research-paper h3{font-size:15px;line-height:1.65;letter-spacing:-.025em;margin:9px 0}
-    .research-paper p{font-size:11px;line-height:1.8;color:#758096;margin:0}
     .security-list{display:flex;flex-direction:column}
     .security-row{display:flex;align-items:flex-start;gap:13px;padding:16px 2px;border-bottom:1px solid #edf0f5}
     .security-row:first-child{padding-top:0}
@@ -145,10 +141,6 @@
           <button class="nav-item" type="button" data-page="guide" title="이용 방법">
             <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4.5 5.5A2.5 2.5 0 0 1 7 3h12.5v17H7a2.5 2.5 0 0 0-2.5 2V5.5Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M4.5 5.5V20M8.5 7h7M8.5 11h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
             <span class="nav-label">이용 방법</span>
-          </button>
-          <button class="nav-item" type="button" data-page="research" title="논문 적용">
-            <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3.5h8l4 4V20a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 3.5V8h4M8 12h8M8 16h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
-            <span class="nav-label">논문 적용</span>
           </button>
           <button class="nav-item" type="button" data-page="security" title="보안 및 데이터 처리">
             <svg class="nav-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 7 3v5c0 4.6-3 8-7 10-4-2-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -225,15 +217,6 @@
       </div>
       <div class="info-callout"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>전송 코드는 파일을 찾는 번호이며, 복호화 암호를 대신하지 않습니다. 두 정보를 모두 받는 기기에 전달해야 합니다.</span></div>
     </section>
-    <section class="panel info-view" id="research-view" hidden>
-      <div class="info-heading"><div class="eyebrow">RESEARCH BACKGROUND</div><h2>논문 적용</h2><p>연구에서 사용한 파일 비교 절차를 MoveKit의 기기 간 백업 전송 과정에 적용했습니다.</p></div>
-      <div class="research-paper">
-        <span class="info-kicker">반영한 논문</span>
-        <h3>「모바일 애플리케이션 보안 분석 보고서 — Unity 기반 Android 게임의 로컬 데이터 보호 및 기기 간 이식 가능성 분석」</h3>
-        <p>연구에서 S22+와 Tab S6 Lite의 자료를 비교하고 SHA-256을 사용한 분석 절차를, 사용자가 선택한 ZIP 파일의 전송 전후 바이트 동일성을 확인하는 기능에 적용했습니다.</p>
-      </div>
-      <div class="info-callout"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 7 3v5c0 4.6-3 8-7 10-4-2-7-5.4-7-10V6l7-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>SHA-256 비교는 전송 전후 파일의 동일성을 확인하는 방법입니다. 파일의 악성 여부나 데이터 자체의 안전성을 판정하지는 않습니다.</span></div>
-    </section>
     <section class="panel info-view" id="security-view" hidden>
       <div class="info-heading"><div class="eyebrow">SECURITY & DATA</div><h2>보안 및 데이터 처리</h2><p>MoveKit에서 파일과 암호가 처리되는 방식, 전송 과정의 제한 사항을 안내합니다.</p></div>
       <div class="security-list">
@@ -267,7 +250,7 @@
     zipFile=f;$('send-drop').classList.add('hasfile');$('send-filename').textContent=f.name;$('send-fileinfo').textContent=`${sizeText(f.size)} · 선택 완료`;setSendButton();
   });
   const drop=$('send-drop');drop.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('zip-input').click();}});drop.addEventListener('dragover',e=>{e.preventDefault();drop.classList.add('drag');});drop.addEventListener('dragleave',()=>drop.classList.remove('drag'));drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('drag');const dt=e.dataTransfer;if(!dt?.files?.length)return;const transfer=new DataTransfer();transfer.items.add(dt.files[0]);$('zip-input').files=transfer.files;$('zip-input').dispatchEvent(new Event('change',{bubbles:true}));});
-  const pageTitles={send:'새 전송',receive:'백업 받기',guide:'이용 방법',research:'논문 적용',security:'보안 및 데이터 처리'};
+
   function setActiveNav(page){
     document.querySelectorAll('.nav-item[data-page]').forEach(item=>{
       const active=item.dataset.page===page;
@@ -283,13 +266,13 @@
   }
   function setMode(mode){
     const sending=mode==='send';
-    $('work-panel').hidden=false;$('guide-view').hidden=true;$('research-view').hidden=true;$('security-view').hidden=true;
+
     $('send-view').hidden=!sending;$('receive-view').hidden=sending;
     setActiveNav(sending?'send':'receive');closeMobileSidebar();
   }
   function showInfoPage(page){
     $('work-panel').hidden=true;
-    $('guide-view').hidden=page!=='guide';$('research-view').hidden=page!=='research';$('security-view').hidden=page!=='security';
+
     setActiveNav(page);closeMobileSidebar();
   }
   document.querySelectorAll('.nav-item[data-page]').forEach(item=>item.addEventListener('click',()=>{
