@@ -233,6 +233,7 @@
   'use strict';
   const MAX_ZIP=20*1024*1024, MAGIC=new Uint8Array([77,86,75,84,51,0,13,10]), ITER=310000;
   const $=id=>document.getElementById(id);let zipFile=null;
+  const pageTitles={send:'새 전송',receive:'백업 받기',guide:'이용 방법',security:'보안 및 데이터 처리'};
   const sizeText=n=>n<1048576?`${(n/1024).toFixed(0)} KB`:`${(n/1048576).toFixed(1)} MB`;
   const show=(el,kind,msg)=>{el.className=`status show ${kind}`;el.textContent=msg;};
   const hide=el=>{el.className='status';el.textContent='';};
@@ -263,13 +264,22 @@
   function setMode(mode){
     const sending=mode==='send';
 
-    $('send-view').hidden=!sending;$('receive-view').hidden=sending;
-    setActiveNav(sending?'send':'receive');closeMobileSidebar();
+    $('work-panel').hidden=false;
+    $('send-view').hidden=!sending;
+    $('receive-view').hidden=sending;
+    $('guide-view').hidden=true;
+    $('security-view').hidden=true;
+
+    setActiveNav(sending?'send':'receive');
+    closeMobileSidebar();
   }
   function showInfoPage(page){
     $('work-panel').hidden=true;
+    $('guide-view').hidden=page!=='guide';
+    $('security-view').hidden=page!=='security';
 
-    setActiveNav(page);closeMobileSidebar();
+    setActiveNav(page);
+    closeMobileSidebar();
   }
   document.querySelectorAll('.nav-item[data-page]').forEach(item=>item.addEventListener('click',()=>{
     const page=item.dataset.page;
