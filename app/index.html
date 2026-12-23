@@ -18,41 +18,41 @@
     @media(max-width:950px){.layout{grid-template-columns:minmax(0,1fr)}.aside{display:grid;grid-template-columns:1fr 1fr}.limit{grid-column:1/-1}.intro{align-items:flex-start;flex-direction:column}.paper{max-width:none;width:100%}}
     @media(max-width:640px){main{padding:0 15px 35px}.topbar{padding:15px 0}.intro{padding:25px 0 18px;gap:13px}.intro h1{font-size:26px}.intro p{font-size:12px}.work{padding:17px}.aside{display:flex}.two{grid-template-columns:1fr}.drop{min-height:133px}.status-pill{font-size:10px;padding:5px 9px}}
   
-    /* ChatGPT-inspired MoveKit sidebar */
+    /* MoveKit sidebar — unified lavender theme */
     .app-frame{display:flex;min-height:100vh;width:100%}
-    .sidebar{width:264px;flex:0 0 264px;position:sticky;top:0;height:100vh;min-height:100vh;display:flex;flex-direction:column;padding:20px 12px 14px;background:#171717;color:#ececec;border-right:1px solid #2b2b2b;z-index:30;transition:width .2s ease,flex-basis .2s ease,transform .22s ease;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#4b4b4b transparent}
+    .sidebar{width:264px;flex:0 0 264px;position:sticky;top:0;height:100vh;min-height:100vh;display:flex;flex-direction:column;padding:20px 12px 14px;background:#fff;color:var(--ink);border-right:1px solid var(--line);z-index:30;transition:width .2s ease,flex-basis .2s ease,transform .22s ease;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#d8d0f3 transparent}
     .sidebar-top{display:flex;align-items:center;justify-content:space-between;padding:0 5px 22px;gap:8px}
     .sidebar-brand{display:flex;align-items:center;gap:10px;min-width:0}
     .sidebar-brand-copy{display:flex;flex-direction:column;min-width:0}
-    .sidebar-brand-name{font-size:17px;font-weight:800;letter-spacing:-.045em;color:#f5f5f5;line-height:1.2}
-    .sidebar-brand-copy small{font-size:9px;letter-spacing:.1em;color:#929292;font-weight:700;margin-top:3px}
-    .sidebar-toggle{width:32px;height:32px;flex:none;border:1px solid transparent;border-radius:8px;background:transparent;color:#a5a5a5;display:grid;place-items:center;transition:background .15s,color .15s}
-    .sidebar-toggle:hover{background:#2b2b2b;color:#fff}
-    .sidebar-new{min-height:44px;margin:0 0 23px;border:1px solid #3b3b3b;background:#202020;color:#f1f1f1;font-size:13px;font-weight:650}
-    .sidebar-new:hover{background:#2b2b2b;color:#fff}
+    .sidebar-brand-name{font-size:17px;font-weight:800;letter-spacing:-.045em;color:var(--ink);line-height:1.2}
+    .sidebar-brand-copy small{font-size:9px;letter-spacing:.1em;color:#9992ad;font-weight:700;margin-top:3px}
+    .sidebar-toggle{width:32px;height:32px;flex:none;border:1px solid transparent;border-radius:8px;background:transparent;color:#938ba8;display:grid;place-items:center;transition:background .15s,color .15s,border-color .15s}
+    .sidebar-toggle:hover{background:#f1eeff;color:var(--blue2);border-color:#e8e2ff}
+    .sidebar-new{min-height:44px;margin:0 0 23px;border:1px solid #e8e2ff;background:#f7f5ff;color:var(--blue2);font-size:13px;font-weight:700}
+    .sidebar-new:hover{background:#efecff;color:#4f38c1;border-color:#dcd3ff}
     .sidebar-nav{display:flex;flex-direction:column;gap:24px}
     .nav-group{display:flex;flex-direction:column;gap:3px}
-    .sidebar-group-title{padding:0 11px 7px;color:#929292;font-size:11px;font-weight:650;letter-spacing:.01em}
-    .nav-item{width:100%;min-height:40px;display:flex;align-items:center;gap:11px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#d4d4d4;text-align:left;font-size:13px;font-weight:500;letter-spacing:-.02em;transition:background .15s,color .15s;white-space:nowrap}
-    .nav-item:hover{background:#262626;color:#fff}
-    .nav-item.active{background:#303030;color:#fff;font-weight:650}
+    .sidebar-group-title{padding:0 11px 7px;color:#938ca5;font-size:11px;font-weight:700;letter-spacing:.01em}
+    .nav-item{width:100%;min-height:40px;display:flex;align-items:center;gap:11px;padding:9px 12px;border:1px solid transparent;border-radius:9px;background:transparent;color:#625c76;text-align:left;font-size:13px;font-weight:550;letter-spacing:-.02em;transition:background .15s,color .15s,border-color .15s;white-space:nowrap}
+    .nav-item:hover{background:#f7f5ff;color:var(--blue2)}
+    .nav-item.active{background:#efecff;border-color:#e3dcff;color:var(--blue2);font-weight:750}
     .nav-icon{flex:none;color:currentColor}
     .nav-label{overflow:hidden;text-overflow:ellipsis}
     .sidebar-bottom{margin-top:auto;padding-top:20px}
-    .sidebar-security{display:flex;align-items:center;gap:10px;padding:11px 10px;border:1px solid #383838;background:#222;border-radius:10px;color:#e0e0e0}
-    .sidebar-security-icon{width:29px;height:29px;display:grid;place-items:center;flex:none;border-radius:8px;background:#2c3d34;color:#a5d9bc}
-    .sidebar-security-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
-    .sidebar-security-copy b{font-size:10px;font-weight:700;color:#e4e4e4}
-    .sidebar-security-copy small{font-size:9px;color:#a0a0a0}
-    .sidebar-footnote{padding:12px 4px 0;color:#858585;font-size:9px;text-align:center}
+    
+    
+    
+    
+    
+    .sidebar-footnote{padding:12px 4px 0;color:#a09aaf;font-size:9px;text-align:center}
     .sidebar.collapsed{width:72px;flex-basis:72px;padding:18px 8px 13px}
     .sidebar.collapsed .sidebar-top{flex-direction:column;justify-content:flex-start;gap:13px;padding:0 0 22px}
     .sidebar.collapsed .sidebar-brand{justify-content:center}
-    .sidebar.collapsed .sidebar-brand-copy,.sidebar.collapsed .sidebar-group-title,.sidebar.collapsed .nav-label,.sidebar.collapsed .sidebar-security-copy,.sidebar.collapsed .sidebar-footnote{display:none}
+    
     .sidebar.collapsed .sidebar-toggle{margin:0 auto}
     .sidebar.collapsed .nav-item{justify-content:center;padding:10px 0}
     .sidebar.collapsed .sidebar-new{margin-bottom:18px}
-    .sidebar.collapsed .sidebar-security{justify-content:center;padding:9px 0}
+    
     .main-shell{flex:1;min-width:0}
     .main-shell main{max-width:1220px;width:100%;margin:0 auto;padding:25px clamp(18px,3.8vw,50px) 55px}
     .topbar-left{display:flex;align-items:center;gap:12px;min-width:0}
@@ -88,17 +88,17 @@
     @media(max-width:900px){.guide-grid{grid-template-columns:1fr}.main-shell main{padding-left:24px;padding-right:24px}}
     @media(max-width:760px){
       .sidebar{position:fixed;inset:0 auto 0 0;width:270px;max-width:86vw;height:100dvh;min-height:100dvh;transform:translateX(-105%);box-shadow:none;z-index:50;padding:20px 12px 14px}
-      .sidebar.open{transform:translateX(0);box-shadow:18px 0 48px rgba(0,0,0,.28)}
+      .sidebar.open{transform:translateX(0);box-shadow:18px 0 48px rgba(58,43,112,.14)}
       .sidebar.collapsed{width:270px;flex-basis:270px;padding:20px 12px 14px}
       .sidebar.collapsed .sidebar-top{flex-direction:row;justify-content:space-between;gap:8px;padding:0 5px 22px}
       .sidebar.collapsed .sidebar-brand{justify-content:flex-start}
-      .sidebar.collapsed .sidebar-brand-copy,.sidebar.collapsed .sidebar-group-title,.sidebar.collapsed .nav-label,.sidebar.collapsed .sidebar-security-copy,.sidebar.collapsed .sidebar-footnote{display:flex}
+
       .sidebar.collapsed .sidebar-group-title{height:auto}
       .sidebar.collapsed .nav-item{justify-content:flex-start;padding:9px 12px}
-      .sidebar.collapsed .sidebar-security{justify-content:flex-start;padding:11px 10px}
+
       .sidebar.collapsed .sidebar-toggle{margin:0}
       .sidebar-toggle{display:none}
-      .sidebar-backdrop.show{display:block;position:fixed;inset:0;z-index:45;border:0;border-radius:0;background:rgba(0,0,0,.42);backdrop-filter:blur(2px)}
+      .sidebar-backdrop.show{display:block;position:fixed;inset:0;z-index:45;border:0;border-radius:0;background:rgba(36,27,67,.28);backdrop-filter:blur(2px)}
       body.sidebar-open{overflow:hidden}
       .mobile-menu{display:inline-flex;flex:none}
       .main-shell main{padding:0 17px 35px}
@@ -149,10 +149,6 @@
         </div>
       </nav>
       <div class="sidebar-bottom">
-        <div class="sidebar-security">
-          <span class="sidebar-security-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="5" y="10" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 10V7a4 4 0 1 1 8 0v3m-4 4v2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-          <span class="sidebar-security-copy"><b>안전한 파일 전송</b><small>암호화 후 임시 저장</small></span>
-        </div>
         <div class="sidebar-footnote">MoveKit · Private Transfer</div>
       </div>
     </aside>
